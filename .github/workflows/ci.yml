@@ -16,9 +16,7 @@ jobs:
       - name: Install system dependencies
         run: sudo apt-get update && sudo apt-get install -y libasound2-dev python3-dev
 
-      - uses: dtolnay/rust-toolchain@stable
-        with:
-          components: clippy, rustfmt
+      - run: rustup toolchain install
 
       - uses: Swatinem/rust-cache@v2
 
@@ -34,13 +32,15 @@ jobs:
   msrv:
     name: MSRV (Rust 1.88)
     runs-on: ubuntu-latest
+    env:
+      RUSTUP_TOOLCHAIN: "1.88"
     steps:
       - uses: actions/checkout@v7
 
       - name: Install system dependencies
         run: sudo apt-get update && sudo apt-get install -y libasound2-dev
 
-      - uses: dtolnay/rust-toolchain@1.88
+      - run: rustup toolchain install 1.88 --profile minimal
 
       - uses: Swatinem/rust-cache@v2
 
@@ -79,7 +79,7 @@ jobs:
             echo "::warning::No sound server: audio tests will be skipped"
           fi
 
-      - uses: dtolnay/rust-toolchain@stable
+      - run: rustup toolchain install
 
       - uses: Swatinem/rust-cache@v2
 
