@@ -16,7 +16,6 @@ jobs:
       - name: Install system dependencies
         run: sudo apt-get update && sudo apt-get install -y libasound2-dev python3-dev
 
-      # Version and components come from rust-toolchain.toml.
       - run: rustup toolchain install
 
       - uses: Swatinem/rust-cache@v2
@@ -34,7 +33,6 @@ jobs:
     name: MSRV (Rust 1.88)
     runs-on: ubuntu-latest
     env:
-      # Overrides rust-toolchain.toml; keep in sync with rust-version in Cargo.toml.
       RUSTUP_TOOLCHAIN: "1.88"
     steps:
       - uses: actions/checkout@v7
